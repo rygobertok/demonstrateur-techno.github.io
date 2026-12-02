@@ -5,209 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Démonstrateur HTML5 / CSS3 / JavaScript</title>
     <style>
-        /* --- CSS3: Variables, Grid, Flexbox & Transitions --- */
         :root {
-            --bg-primary: #f0f2f5;
-            --bg-card: #ffffff;
-            --text-main: #333333;
-            --accent-color: #4f46e5;
-            --border-radius: 12px;
-            --transition-speed: 0.3s;
+            --bg-color: #f8fafc; --card-bg: #ffffff; --text-color: #1e293b;
+            --muted-color: #64748b; --primary: #2563eb; --primary-hover: #1d4ed8;
+            --danger: #dc2626; --danger-hover: #b91c1c; --border: #e2e8f0;
         }
-
-        [data-theme="dark"] {
-            --bg-primary: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --accent-color: #818cf8;
+        body.dark-mode {
+            --bg-color: #0f172a; --card-bg: #1e293b; --text-color: #f8fafc;
+            --muted-color: #94a3b8; --border: #334155;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color var(--transition-speed), color var(--transition-speed);
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            padding: 2rem;
-            line-height: 1.6;
+            background-color: var(--bg-color); color: var(--text-color);
+            line-height: 1.6; padding: 2rem 5%; transition: background-color 0.3s, color 0.3s;
         }
-
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--accent-color);
+            max-width: 1100px; margin: 0 auto 2rem auto; display: flex; flex-wrap: wrap;
+            justify-content: space-between; align-items: center; gap: 1rem;
+            padding-bottom: 1rem; border-bottom: 2px solid var(--border);
         }
-
-        /* CSS3 Grid pour la mise en page responsive */
-        .dashboard {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+        .subtitle-top { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); font-weight: 700; }
+        h1 { font-size: 1.8rem; }
+        .btn {
+            background-color: var(--primary); color: #ffffff; border: none;
+            padding: 0.65rem 1.2rem; border-radius: 6px; font-size: 0.95rem;
+            font-weight: 600; cursor: pointer; transition: background-color 0.2s;
         }
-
+        .btn:hover { background-color: var(--primary-hover); }
+        .btn-mute { background-color: var(--danger); }
+        .btn-mute:hover { background-color: var(--danger-hover); }
+        .container {
+            max-width: 1100px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;
+        }
         .card {
-            background-color: var(--bg-card);
-            border-radius: var(--border-radius);
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
+            background-color: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex; flex-direction: column; gap: 1rem;
         }
-
-        /* CSS3 Custom Button & Animation */
-        button {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            margin-top: 1rem;
-            display: inline-block;
+        .card h2 { font-size: 1.25rem; color: var(--primary); }
+        .card p { color: var(--muted-color); font-size: 0.95rem; }
+        canvas { width: 100%; height: 160px; background-color: #0f172a; border-radius: 6px; display: block; }
+        textarea {
+            width: 100%; min-height: 150px; padding: 0.85rem; border: 1px solid var(--border);
+            border-radius: 6px; background-color: var(--bg-color); color: var(--text-color);
+            font-family: inherit; font-size: 1rem; line-height: 1.5;
+            resize: both; max-width: 100%; outline: none;
         }
-
-        button:active {
-            transform: scale(0.98);
-        }
-
-        /* HTML5 Canvas Styles */
-        canvas {
-            width: 100%;
-            background: #111;
-            border-radius: 8px;
-            margin-top: 1rem;
-        }
-
-        /* Style pour l'input range customisé */
-        input[type="range"] {
-            width: 100%;
-            margin-top: 0.5rem;
+        textarea:focus { border-color: var(--primary); }
+        .btn-group { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: auto; }
+        .btn-group .btn { flex: 1; }
+        .geo-box {
+            background-color: var(--bg-color); border: 1px solid var(--border);
+            border-radius: 6px; padding: 1rem; font-size: 0.95rem; min-height: 110px;
+            display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;
         }
     </style>
 </head>
 <body>
-
     <header>
-        <h1>Démonstrateur Technologique</h1>
-        <button id="themeToggle">Changer de Mode</button>
+        <div>
+            <div class="subtitle-top">Démonstrateur HTML5 / CSS3 / JavaScript</div>
+            <h1>Démonstrateur Technologique</h1>
+        </div>
+        <button type="button" id="themeToggle" class="btn">🌓 Changer de Mode</button>
     </header>
 
-    <main class="dashboard">
-
-        <!-- Module 1: HTML5 Canvas & Animation JS -->
+    <main class="container">
         <section class="card">
             <h2>1. HTML5 Canvas & Animation</h2>
             <p>Rendu graphique haute performance géré par JavaScript.</p>
-            <canvas id="demoCanvas" width="400" height="200"></canvas>
+            <canvas id="demoCanvas"></canvas>
         </section>
 
-        <!-- Module 2: HTML5 Web APIs (Audio / Text-to-Speech) -->
         <section class="card">
             <h2>2. API Web Speech (Synthèse vocale)</h2>
             <p>Écrivez un texte et laissez le navigateur le lire à haute voix.</p>
-            <input type="text" id="speechText" value="Bonjour ! Le web moderne est fantastique." 
-                   style="width: 100%; padding: 0.5rem; margin-top: 1rem; border-radius: 4px; border: 1px solid #ccc;">
-            <button id="speakBtn">🗣️ Lire le texte</button>
+            <textarea id="speechText" placeholder="Saisissez votre texte ici...">Bonjour ! Le web moderne est fantastique.</textarea>
+            <div class="btn-group">
+                <button type="button" id="speakBtn" class="btn">🗣 Lire le texte</button>
+                <button type="button" id="muteBtn" class="btn btn-mute">🔇 Stop / Mute</button>
+            </div>
         </section>
 
-        <!-- Module 3: HTML5 Geolocation & LocalStorage -->
         <section class="card">
             <h2>3. Géolocalisation & Stockage</h2>
-            <p>Récupération de coordonnées en temps réel et persistance locale.</p>
-            <div id="geoOutput" style="margin-top: 1rem; font-weight: bold;">En attente de demande...</div>
-            <button id="geoBtn">📍 Localiser mon navigateur</button>
+            <p>Récupération de coordonnées en temps réel, commune, région et persistance locale.</p>
+            <div id="geoResult" class="geo-box">En attente de demande...</div>
+            <button type="button" id="geoBtn" class="btn" style="margin-top: auto;">📍 Localiser mon navigateur</button>
         </section>
-
     </main>
 
-    <script>
-        // --- JAVASCRIPT: ES6+, Web APIs, et Logique Applicative ---
-
-        // 1. GESTION DU THEME (LocalStorage & Dataset)
-        const themeToggle = document.getElementById('themeToggle');
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        
-        document.documentElement.setAttribute('data-theme', currentTheme);
-
-        themeToggle.addEventListener('click', () => {
-            let theme = document.documentElement.getAttribute('data-theme');
-            let newTheme = theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-
-        // 2. ANIMATION HTML5 CANVAS (Système de particules simple)
-        const canvas = document.getElementById('demoCanvas');
-        const ctx = canvas.getContext('2d');
-        let particleX = 50;
-        let particleY = 100;
-        let speedX = 2;
-        let speedY = 2;
-
-        function animate() {
-            // Nettoyage avec effet de traînée (alpha)
-            ctx.fillStyle = 'rgba(17, 17, 17, 0.2)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Dessin d'une particule lumineuse
-            ctx.beginPath();
-            ctx.arc(particleX, particleY, 15, 0, Math.PI * 2);
-            ctx.fillStyle = '#818cf8';
-            ctx.shadowBlur = 20;
-            ctx.shadowColor = '#818cf8';
-            ctx.fill();
-
-            // Rebondissements sur les bords
-            if (particleX + 15 > canvas.width || particleX - 15 < 0) speedX = -speedX;
-            if (particleY + 15 > canvas.height || particleY - 15 < 0) speedY = -speedY;
-
-            particleX += speedX;
-            particleY += speedY;
-
-            requestAnimationFrame(animate); // API d'animation fluide natif
-        }
-        animate();
-
-        // 3. API WEB SPEECH (Synthèse Vocale)
-        document.getElementById('speakBtn').addEventListener('click', () => {
-            const text = document.getElementById('speechText').value;
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'fr-FR';
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert("Désolé, votre navigateur ne supporte pas la synthèse vocale.");
-            }
-        });
-
-        // 4. API GÉOLOCALISATION
-        document.getElementById('geoBtn').addEventListener('click', () => {
-            const output = document.getElementById('geoOutput');
-            if (navigator.geolocation) {
-                output.textContent = "Recherche en cours...";
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        output.innerHTML = `Latitude: ${position.coords.latitude.toFixed(4)} <br> Longitude: ${position.coords.longitude.toFixed(4)}`;
-                    },
-                    () => {
-                        output.textContent = "Autorisation refusée ou erreur de signal.";
-                    }
-                );
-            } else {
-                output.textContent = "La géolocalisation n'est pas supportée par ce navigateur.";
-            }
-        });
-    </script>
+    <script src="demo_script.js"></script>
 </body>
 </html>
-
 
