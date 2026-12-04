@@ -60,6 +60,23 @@
             background-color: var(--bg-color); border: 1px solid var(--border);
             border-radius: 6px; padding: 1rem; font-size: 0.95rem; min-height: 110px;
             display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;
+            
+             select.voice-select {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+        select.voice-select:focus {
+            border-color: var(--primary);
+        }
+
         }
     </style>
 </head>
@@ -82,13 +99,16 @@
         <section class="card">
             <h2>2. API Web Speech (Synthèse vocale)</h2>
             <p>Écrivez un texte et laissez le navigateur le lire à haute voix.</p>
+            <select id="voiceSelect" class="voice-select" title="Choisir une voix">
+                <option value="">Chargement des voix...</option>
+            </select>
             <textarea id="speechText" placeholder="Saisissez votre texte ici...">Bonjour ! Le web moderne est fantastique.</textarea>
             <div class="btn-group">
                 <button type="button" id="speakBtn" class="btn">🗣 Lire le texte</button>
                 <button type="button" id="muteBtn" class="btn btn-mute">🔇 Stop / Mute</button>
             </div>
         </section>
-
+       
         <section class="card">
             <h2>3. Géolocalisation & Stockage</h2>
             <p>Récupération de coordonnées en temps réel, commune, région et persistance locale.</p>
