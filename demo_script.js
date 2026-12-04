@@ -34,13 +34,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     animate();
 
-    // 2. Synthèse vocale & Mute
+    // 2. Synthèse vocale, Sélecteur de voix & Mute
     const speechInput = document.getElementById('speechText');
+    const voiceSelect = document.getElementById('voiceSelect');
+    let availableVoices = [];
+
+    function populateVoices() {
+        availableVoices = window.speechSynthesis.getVoices();
+        if (!availableVoices.length) return;
+
+        // Priorité aux voix françaises en haut de la liste, suivies des autres
+        const frVoices = availableVoices.filter(v => v.lang.startsWith('fr'));
+        const otherVoices = availableVoices.filter(v => !v.lang.startsWith('fr'));
+        const sortedVoices = [...frVoices, ...otherVoices];
+
+        const savedVoiceName = localStorage.getItem('demo_selected_voice') || '';
+        voiceSelect.innerHTML = '';
+
+        sortedVoices.forEach((voice) => {
+            const opt = document.createElement('option');
+            opt.value = voice.name;
+            opt.textContent = `${voice.name} (${voice.lang})`;
+            if (voice.name === savedVoiceName) opt.selected = true;
+            voiceSelect.appendChild(opt);
+        });
+    }
+
+    populateVoices();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    voiceSelect.addEventListener('change', () => {
+        localStorage.setItem('demo_selected_voice', voiceSelect.value);
+    });
+
     document.getElementById('speakBtn').addEventListener('click', () => {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
+
         const u = new SpeechSynthesisUtterance(speechInput.value);
-        u.lang = 'fr-FR';
+        const chosenVoice = availableVoices.find(v => v.name === voiceSelect.value);
+        if (chosenVoice) {
+            u.voice = chosenVoice;
+            u.lang = chosenVoice.lang;
+        } else {
+            u.lang = 'fr-FR';
+        }
         window.speechSynthesis.speak(u);
     });
 
@@ -116,14 +156,19 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
                 } catch (e) {}
-                                const mapUrl = "https://" + "www.openstreetmap.org" + "/?mlat=" + lat + "&mlon=" + lon + "#map=15/" + lat + "/" + lon;
+                const delta = 0.008;
+                const bbox = (parseFloat(lon) - delta) + "%2C" + (parseFloat(lat) - delta) + "%2C" + (parseFloat(lon) + delta) + "%2C" + (parseFloat(lat) + delta);
+                const embedUrl = "https://" + "www.openstreetmap.org" + "/export/embed.html?bbox=" + bbox + "&layer=mapnik&marker=" + lat + "%2C" + lon;
+                const mapUrl = "https://" + "www.openstreetmap.org" + "/?mlat=" + lat + "&mlon=" + lon + "#map=15/" + lat + "/" + lon;
+
                 const html = `
                     <div><strong>🏙️ Ville / Commune :</strong> ${city}</div>
                     <div><strong>🗺️ Région :</strong> ${region}</div>
                     <div style="font-size: 0.85rem; opacity: 0.8;">📌 Coordonnées : ${lat}, ${lon}</div>
-                    <div style="margin-top: 0.4rem;">
-                        <a href="${mapUrl}" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: underline;">
-                            🗺️ Voir ma position sur la carte
+                    <iframe src="${embedUrl}" style="width: 100%; height: 220px; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.6rem;" loading="lazy"></iframe>
+                    <div style="margin-top: 0.3rem; text-align: right;">
+                        <a href="${mapUrl}" target="_blank" rel="noopener" style="color: var(--primary); font-size: 0.85rem; font-weight: 600; text-decoration: underline;">
+                            ↗️ Agrandir la carte
                         </a>
                     </div>`;
 
